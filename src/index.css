@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #080d1b;
+  --color-navy-900: #0c1429;
+  --color-navy-850: #101b35;
+  --color-navy-800: #152344;
+  --color-navy-700: #1d305c;
+  --color-accent-blue: #087cff;
+  --color-electric-cyan: #00d4ff;
+  --color-accent-violet: #795cff;
+  --color-ink-light: #f5f7ff;
+  --color-ink-muted: #9ba8c7;
+  --color-ink-subtle: #6e7ea3;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #080d1b;
+    color: #f5f7ff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background-color: #080d1b;
+    color: #f5f7ff;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #00d4ff;
+    outline-offset: 2px;
+  }
+}
+
+/* Signature QuboidTech Surfaces & Textures */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(16, 27, 53, 0.72) 0%,
+    rgba(8, 13, 27, 0.56) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(155, 168, 199, 0.14);
+}
+
+.glass-card {
+  background: linear-gradient(
+    160deg,
+    rgba(16, 27, 53, 0.62) 0%,
+    rgba(11, 18, 36, 0.48) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(155, 168, 199, 0.12);
+  transition:
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 212, 255, 0.38);
+  box-shadow:
+    0 20px 50px -24px rgba(8, 124, 255, 0.42),
+    inset 0 1px 0 rgba(245, 247, 255, 0.08);
+}
+
+.text-gradient-brand {
+  background: linear-gradient(120deg, #f5f7ff 0%, #8ad9ff 48%, #00d4ff 75%, #9f8aff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-cyan {
+  background: linear-gradient(110deg, #00d4ff 0%, #087cff 55%, #795cff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-grid-architectural {
+  background-image:
+    linear-gradient(to right, rgba(155, 168, 199, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(155, 168, 199, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-grid-fine {
+  background-image:
+    linear-gradient(to right, rgba(0, 212, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 212, 255, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.grid-mask-radial {
+  mask-image: radial-gradient(ellipse 80% 65% at 50% 42%, #000 32%, transparent 92%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 42%, #000 32%, transparent 92%);
+}
+
+/* Keyframes for subtle ambient motion */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes floatReverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0);
+  }
+}
+
+@keyframes pulseLine {
+  0% {
+    stroke-dashoffset: 240;
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.25;
+  }
+}
+
+@keyframes slowOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmerEdge {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 9.5s ease-in-out infinite;
+}
+
+.animate-slow-orbit {
+  animation: slowOrbit 42s linear infinite;
+}
+
+.animate-pulse-line {
+  stroke-dasharray: 48 192;
+  animation: pulseLine 6s linear infinite;
+}
+
+.btn-primary-brand {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(110deg, #087cff 0%, #00a8e8 55%, #00d4ff 100%);
+  color: #051020;
+  font-weight: 600;
+  box-shadow:
+    0 12px 30px -10px rgba(8, 124, 255, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.25s ease;
+}
+
+.btn-primary-brand::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+.btn-primary-brand:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 18px 38px -10px rgba(0, 212, 255, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  filter: brightness(1.06);
+}
+
+.btn-primary-brand:hover::after {
+  animation: shimmerEdge 0.85s ease forwards;
+}
+
+.btn-secondary-brand {
+  background: rgba(16, 27, 53, 0.55);
+  border: 1px solid rgba(155, 168, 199, 0.28);
+  color: #f5f7ff;
+  backdrop-filter: blur(12px);
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-secondary-brand:hover {
+  border-color: rgba(0, 212, 255, 0.58);
+  background: rgba(8, 124, 255, 0.14);
+  transform: translateY(-2px);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #080d1b;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a294d;
+  border-radius: 999px;
+  border: 2px solid #080d1b;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #274178;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-slow-orbit,
+  .animate-pulse-line {
+    animation: none !important;
+  }
+}
